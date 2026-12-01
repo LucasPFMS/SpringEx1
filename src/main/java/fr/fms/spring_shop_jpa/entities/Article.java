@@ -1,9 +1,6 @@
 package fr.fms.spring_shop_jpa.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Article {
@@ -14,12 +11,16 @@ public class Article {
     private String brand;
     private double price;
 
+    @ManyToOne
+    private Category category;
+
     public Article() {}
 
-    public Article(String name, String brand, double price){
+    public Article(String name, String brand, double price, Category category){
         this.name = name;
         this.brand = brand;
         this.price = price;
+        this.category = category;
     }
 
 }

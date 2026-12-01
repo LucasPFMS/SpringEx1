@@ -1,9 +1,8 @@
 package fr.fms.spring_shop_jpa.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+
+import java.util.Collection;
 
 @Entity
 public class Category {
@@ -11,6 +10,9 @@ public class Category {
     private long id;
 
     private String name;
+
+    @OneToMany(mappedBy = "category")
+    private Collection<Article> articles;
 
     public Category() {}
 
